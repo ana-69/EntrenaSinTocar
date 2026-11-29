@@ -1,0 +1,34 @@
+package org.example.project
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+
+enum class Pantalla { INICIO, ENTRENAMIENTO, RESUMEN }
+
+@Composable
+fun App() {
+    MaterialTheme {
+        Surface(Modifier.fillMaxSize()) {
+            var pantalla by remember { mutableStateOf(Pantalla.INICIO) }
+            var rutina by remember { mutableStateOf(SUAVE) }
+            var control by remember { mutableStateOf(ControlEntrenamiento(SUAVE)) }
+
+            when (pantalla) {
+                Pantalla.INICIO -> PantallaInicio(
+                    rutina,
+                    alElegir = { rutina = it },
+                    alEmpezar = { control = ControlEntrenamiento(rutina); pantalla = Pantalla.ENTRENAMIENTO },
+                )
+                Pantalla.ENTRENAMIENTO -> PantallaEntrenamiento(control, alTerminar = { pantalla = Pantalla.RESUMEN })
+                Pantalla.RESUMEN -> PantallaResumen(control, alVolver = { pantalla = Pantalla.INICIO })
+            }
+        }
+    }
+}
+
+@Composable
+fun ConCamara(contenido: @Composable () -> Unit) =
+    ConPermiso(Recurso.CAMARA, "La cámara se usa para verte. Las imágenes se analizan en el propio dispositivo y no se guardan.", contenido)
