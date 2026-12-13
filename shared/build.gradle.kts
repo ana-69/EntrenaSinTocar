@@ -36,6 +36,8 @@ kotlin {
             implementation(libs.camerax.lifecycle)
             implementation(libs.camerax.view)
             implementation(libs.mlkit.pose)
+            implementation(libs.mlkit.face)
+            implementation(libs.mediapipe.tasks.vision)
         }
         jvmMain.dependencies {
             implementation(libs.opencv)

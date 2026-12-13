@@ -6,17 +6,21 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 
-enum class Pantalla { INICIO, ENTRENAMIENTO, RESUMEN }
+enum class Pantalla { BIENVENIDA ,INICIO, ENTRENAMIENTO, RESUMEN }
 
 @Composable
 fun App() {
     MaterialTheme {
         Surface(Modifier.fillMaxSize()) {
-            var pantalla by remember { mutableStateOf(Pantalla.INICIO) }
+            var pantalla by remember { mutableStateOf(Pantalla.BIENVENIDA) }
             var rutina by remember { mutableStateOf(SUAVE) }
             var control by remember { mutableStateOf(ControlEntrenamiento(SUAVE)) }
 
             when (pantalla) {
+                Pantalla.BIENVENIDA -> PantallaBienvenida(
+                    alElegir = { rutina = it ; pantalla = Pantalla.INICIO },
+                )
+
                 Pantalla.INICIO -> PantallaInicio(
                     rutina,
                     alElegir = { rutina = it },
