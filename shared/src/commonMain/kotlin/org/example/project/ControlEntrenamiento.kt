@@ -8,7 +8,7 @@ import androidx.compose.runtime.setValue
 import kotlin.time.TimeSource
 
 /** De dónde llega cada orden. */
-enum class Origen(val texto: String) { VOZ("Voz"), POSTURA("Postura"), TOQUE("Toque") }
+enum class Origen(val texto: String) { VOZ("Voz"), POSTURA("Postura"), TOQUE("Toque"), GESTO("Gesto"), CARA("Cara") }
 
 /** Las acciones del mapa de órdenes, con su palabra. */
 enum class Accion(val palabra: String) {
@@ -41,6 +41,14 @@ fun interpretar(frase: String): Accion? {
         else -> null
     }
 }
+
+fun accionDeGesto(nombre: String): Accion? = when (nombre) {
+    "Thumb_Up" -> Accion.SIGUIENTE
+    "Open_Palm" -> Accion.PAUSA
+
+    else -> null
+}
+
 
 /** Todas las órdenes (voz, postura y toque) llegan aquí, a recibir(). */
 class ControlEntrenamiento(val rutina: Rutina) {
@@ -80,7 +88,7 @@ class ControlEntrenamiento(val rutina: Rutina) {
         when (accion) {
             Accion.EMPEZAR -> if (fase == Fase.PREPARADO || fase == Fase.EN_PAUSA) fase = Fase.EN_MARCHA
             Accion.PAUSA -> if (fase == Fase.EN_MARCHA) fase = Fase.EN_PAUSA
-            Accion.SIGUIENTE -> siguiente()
+            Accion.SIGUIENTE -> if (fase == Fase.EN_MARCHA || fase == Fase.EN_PAUSA) siguiente()
             Accion.TERMINAR -> fase = Fase.TERMINADO
             Accion.AYUDA -> mostrarAyuda = !mostrarAyuda
             Accion.FAVORITO -> favorito = true

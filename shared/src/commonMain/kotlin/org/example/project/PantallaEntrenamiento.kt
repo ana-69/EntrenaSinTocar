@@ -11,11 +11,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import kotlin.compareTo
 
 @Composable
 fun PantallaEntrenamiento(control: ControlEntrenamiento, alTerminar: () -> Unit) {
     val camara = rememberPermiso(Recurso.CAMARA)
     val cruz = remember { PosturaMantenida(2000) }
+    val estabilizador = remember { Estabilizador(imagenes = 5) }
+    var viendo by remember { mutableStateOf("None") }
+    var progreso by remember { mutableFloatStateOf(0f) }
+    var hechas by remember { mutableIntStateOf(0) }
+    var mostrarHecha by remember { mutableStateOf(false) }
     var postura by remember { mutableStateOf<Postura?>(null) }
     var progresoCruz by remember { mutableFloatStateOf(0f) }
     var confirmarFin by remember { mutableStateOf(false) }
@@ -28,7 +34,9 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, alTerminar: () -> Unit)
         oido = frase
         val accion = interpretar(frase)
         if (accion == null) noEntendido = true
-        else { noEntendido = false; control.recibir(accion, Origen.VOZ) }
+        else {
+            noEntendido = false; control.recibir(accion, Origen.VOZ)
+        }
     }
 
     // Al terminar, a Resumen.
@@ -60,7 +68,17 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, alTerminar: () -> Unit)
         if (camara.estado == EstadoPermiso.CONCEDIDO) {
             // Cámara con esqueleto y Marcador de encuadre (del Tema 6).
             Column(Modifier.width(260.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                CamaraConEsqueleto(postura) { nueva ->
+                CamaraConEsqueleto(postura, alGesto = { g ->
+                    val nombre = if (g.confianza > 0.6f) g.nombre else "None"   // paso 1: solo gestos claros
+                    viendo = nombre
+                    if (estabilizador.confirmar(nombre)) {
+                        accionDeGesto(nombre)?.let { accion ->
+                            control.recibir(accion, Origen.GESTO)
+                            hechas++
+                        }
+                    }
+                    progreso = estabilizador.progreso
+                }) { nueva ->
                     postura = nueva
                     // Postura de control: brazos en cruz 2 s.
                     if (cruz.actualizar(brazosEnCruz(nueva), control.ahora())) {
@@ -72,6 +90,7 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, alTerminar: () -> Unit)
                         anguloRodilla(nueva)?.let { control.nuevoAngulo(it) }
                     }
                 }
+
             }
 
         } else {
@@ -96,6 +115,23 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, alTerminar: () -> Unit)
         )
         Text("Brazos en cruz 2 s", fontSize = 16.sp)
         LinearProgressIndicator(progress = { progresoCruz }, modifier = Modifier.fillMaxWidth())
+
+        val estado = when {
+            mostrarHecha -> EstadoAccion.HECHA
+            viendo == "None" -> EstadoAccion.INACTIVA
+            else -> EstadoAccion.MANTENIENDO
+        }
+
+        AccionMantenida(
+            estado,
+            when (estado) {
+                EstadoAccion.HECHA -> "¡Hecho!"
+                EstadoAccion.INACTIVA -> "Sin gesto"
+                EstadoAccion.MANTENIENDO -> enCastellano(viendo)
+            },
+            progreso,
+        )
+
 
         // Alternativa táctil de todas las órdenes.
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -131,7 +167,7 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, alTerminar: () -> Unit)
         if (noEntendido) Text("No te he entendido. Prueba con «pausa».", color = NaranjaOscuro, fontSize = 18.sp)
     }
 
-    // Terminar con el botón pide confirmación.
+// Terminar con el botón pide confirmación.
     if (confirmarFin) AlertDialog(
         onDismissRequest = { confirmarFin = false },
         title = { Text("¿Terminar el entrenamiento?") },

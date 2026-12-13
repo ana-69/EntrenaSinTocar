@@ -18,3 +18,7 @@ class Postura(val puntos: Map<Parte, Punto>) {
 /** Cámara frontal que avisa con la postura de cada imagen. En Android: CameraX + ML Kit. */
 @Composable
 expect fun CamaraPostura(modifier: Modifier, alDetectar: (Postura) -> Unit)
+
+/** Una sola cámara frontal que analiza a la vez el cuerpo y la mano. */
+@Composable
+expect fun CamaraPosturaYGestos(modifier: Modifier, alPostura: (Postura) -> Unit, alGesto: (Gesto) -> Unit)

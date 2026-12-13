@@ -8,6 +8,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.pose.PoseDetection
 import com.google.mlkit.vision.pose.PoseLandmark
 import com.google.mlkit.vision.pose.defaults.PoseDetectorOptions
+import android.content.Context
 
 // Qué constante de ML Kit corresponde a cada parte.
 private val PARTES = mapOf(
@@ -18,8 +19,8 @@ private val PARTES = mapOf(
     Parte.RODILLA_IZQ to PoseLandmark.LEFT_KNEE, Parte.RODILLA_DER to PoseLandmark.RIGHT_KNEE,
     Parte.TOBILLO_IZQ to PoseLandmark.LEFT_ANKLE, Parte.TOBILLO_DER to PoseLandmark.RIGHT_ANKLE,
 )
-
-private class AnalizadorPostura : Analizador<Postura> {
+// private solo deja usarlas dentro de su archivo; internal deja usarlas en todo el módulo.
+internal class AnalizadorPostura : Analizador<Postura> {
     private val detector = PoseDetection.getClient(
         PoseDetectorOptions.Builder().setDetectorMode(PoseDetectorOptions.STREAM_MODE).build()
     )
@@ -40,3 +41,17 @@ private class AnalizadorPostura : Analizador<Postura> {
 @Composable
 actual fun CamaraPostura(modifier: Modifier, alDetectar: (Postura) -> Unit) =
     CamaraAnalizada(modifier, { AnalizadorPostura() }, alDetectar)
+/** Pasa cada imagen por los dos modelos: cuerpo y mano. */
+private class AnalizadorPosturaYGestos(context: Context) : Analizador<Pair<Postura, Gesto>> {
+    private val postura = AnalizadorPostura()
+    private val gestos = AnalizadorGestos(context)
+
+    override fun analizar(imagen: Bitmap, instanteMs: Long) =
+        postura.analizar(imagen, instanteMs) to gestos.analizar(imagen, instanteMs)
+
+    override fun cerrar() { postura.cerrar(); gestos.cerrar() }
+}
+
+@Composable
+actual fun CamaraPosturaYGestos(modifier: Modifier, alPostura: (Postura) -> Unit, alGesto: (Gesto) -> Unit) =
+    CamaraAnalizada(modifier, { AnalizadorPosturaYGestos(it) }) { (p, g) -> alPostura(p); alGesto(g) }

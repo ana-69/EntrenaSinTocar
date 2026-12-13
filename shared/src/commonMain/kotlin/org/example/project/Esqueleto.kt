@@ -37,16 +37,16 @@ private val HUESOS = listOf(
  * y los brazos, y [alDetectar] recibe la postura igual que si viniera de la cámara.
  */
 @Composable
-fun CamaraConEsqueleto(postura: Postura?, alDetectar: (Postura) -> Unit) {
+fun CamaraConEsqueleto(postura: Postura?, alGesto: (Gesto) -> Unit = {}, alDetectar: (Postura) -> Unit) {
     var sinCamara by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Switch(checked = sinCamara, onCheckedChange = { sinCamara = it })
         Text("Sin cámara: usar el maniquí")
     }
-    if (sinCamara) Maniqui(alDetectar)
+    if (sinCamara) { Maniqui(alDetectar); BotonesGestos(alGesto) }
 
     Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).background(Color.DarkGray)) {
-        if (!sinCamara) CamaraPostura(Modifier.fillMaxSize(), alDetectar)
+        if (!sinCamara) CamaraPosturaYGestos(Modifier.fillMaxSize(), alDetectar, alGesto)
         Canvas(Modifier.fillMaxSize()) {
             val p = postura ?: return@Canvas
             // De 0..1 a píxeles de la pantalla.

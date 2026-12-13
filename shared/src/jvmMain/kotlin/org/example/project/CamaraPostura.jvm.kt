@@ -39,3 +39,14 @@ private class AnalizadorPosturaEscritorio : AnalizadorEscritorio<Postura> {
 @Composable
 actual fun CamaraPostura(modifier: Modifier, alDetectar: (Postura) -> Unit) =
     CamaraWeb(modifier, crearAnalizador = { AnalizadorPosturaEscritorio() }, alResultado = alDetectar)
+
+private class AnalizadorPosturaYGestosEscritorio : AnalizadorEscritorio<Pair<Postura, Gesto>> {
+    private val postura = AnalizadorPosturaEscritorio()
+    private val gestos = AnalizadorGestosEscritorio()
+    override fun analizar(imagen: Mat) = postura.analizar(imagen) to gestos.analizar(imagen)
+}
+
+@Composable
+actual fun CamaraPosturaYGestos(modifier: Modifier, alPostura: (Postura) -> Unit, alGesto: (Gesto) -> Unit) =
+    CamaraWeb(modifier, crearAnalizador = { AnalizadorPosturaYGestosEscritorio() },
+        alResultado = { (p, g) -> alPostura(p); alGesto(g) })
