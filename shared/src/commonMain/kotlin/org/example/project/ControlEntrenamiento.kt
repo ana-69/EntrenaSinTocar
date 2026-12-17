@@ -53,9 +53,11 @@ fun accionDeGesto(nombre: String): Accion? = when (nombre) {
 
 
 /** Todas las órdenes (voz, postura y toque) llegan aquí, a recibir(). */
-class ControlEntrenamiento(val rutina: Rutina) {
-    private val reloj = TimeSource.Monotonic.markNow()
-    fun ahora(): Long = reloj.elapsedNow().inWholeMilliseconds
+class ControlEntrenamiento(
+    val rutina: Rutina,
+    private val reloj: () -> Long = TimeSource.Monotonic.markNow().let { inicio -> { inicio.elapsedNow().inWholeMilliseconds } },
+) {
+    fun ahora(): Long = reloj()
 
     var fase by mutableStateOf(Fase.PREPARADO)
         private set

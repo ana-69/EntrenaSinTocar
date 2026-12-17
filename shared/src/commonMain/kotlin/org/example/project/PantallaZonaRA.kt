@@ -44,7 +44,7 @@ fun PantallaZonaRA(control: ControlEntrenamiento, alVolver: () -> Unit) {
     }
 
     Column(
-        Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -63,7 +63,7 @@ fun PantallaZonaRA(control: ControlEntrenamiento, alVolver: () -> Unit) {
 
         ConCamara {
             EscenaRA(
-                Modifier.fillMaxWidth().height(440.dp),
+                Modifier.fillMaxWidth().height(360.dp),
                 permitirColocar = true,
                 quitar = control.quitarRA - quitarInicial,
                 colocar = control.colocarRA - colocarInicial,

@@ -7,6 +7,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -98,7 +102,13 @@ fun PantallaEntrenamiento(control: ControlEntrenamiento, alTerminar: () -> Unit)
         }
 
         Text("${control.ejercicio.nombre} · objetivo ${control.ejercicio.objetivo}", fontSize = 22.sp)
-        Text("${control.repeticiones}", fontSize = 96.sp, fontWeight = FontWeight.Bold)
+        Text(
+            "${control.repeticiones}", fontSize = 96.sp, fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics {
+                liveRegion = LiveRegionMode.Polite
+                contentDescription = "${control.repeticiones} de ${control.ejercicio.objetivo} ${control.ejercicio.nombre}"
+            },
+        )
         Text("Tiempo ${formatearTiempo(control.segundos)}", fontSize = 20.sp)
 
         // Una sola instrucción, la más importante en cada momento.

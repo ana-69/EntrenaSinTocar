@@ -11,6 +11,7 @@ kotlin {
         namespace = "org.example.project.shared"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = 26
+        androidResources { enable = true }
     }
     // Destino escritorio
     jvm()
