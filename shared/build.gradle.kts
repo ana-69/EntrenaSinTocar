@@ -38,6 +38,7 @@ kotlin {
             implementation(libs.mlkit.pose)
             implementation(libs.mlkit.face)
             implementation(libs.mediapipe.tasks.vision)
+            implementation(libs.sceneview.ar)
         }
         jvmMain.dependencies {
             implementation(libs.opencv)

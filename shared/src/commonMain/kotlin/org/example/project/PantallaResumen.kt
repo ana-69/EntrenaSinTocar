@@ -7,11 +7,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.time.TimeSource
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 @Composable
 fun PantallaResumen(control: ControlEntrenamiento, alVolver: () -> Unit) {
@@ -19,6 +25,9 @@ fun PantallaResumen(control: ControlEntrenamiento, alVolver: () -> Unit) {
     val reconocedor = rememberEscuchaContinua { frase ->
         if (interpretar(frase) == Accion.FAVORITO) control.recibir(Accion.FAVORITO, Origen.VOZ)
     }
+    val reloj = remember { TimeSource.Monotonic.markNow() }
+    var desde by remember { mutableStateOf<Long?>(null) }   // cuándo empezó a sonreír
+    var progreso by remember { mutableFloatStateOf(0f) }
     Column(
         Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -53,6 +62,34 @@ fun PantallaResumen(control: ControlEntrenamiento, alVolver: () -> Unit) {
             Text("${orden.origen.texto}: «${orden.accion.palabra}»", fontSize = 16.sp, modifier = Modifier.fillMaxWidth())
         }
 
+        val estado = when {
+            control.favorito -> EstadoAccion.HECHA
+            progreso > 0f -> EstadoAccion.MANTENIENDO
+            else -> EstadoAccion.INACTIVA
+        }
+        AccionMantenida(
+            estado,
+            when (estado) {
+                EstadoAccion.HECHA -> "⭐ ¡Guardada como favorita!"
+                EstadoAccion.MANTENIENDO -> "Sigue sonriendo…"
+                EstadoAccion.INACTIVA -> "Sonríe para guardarla como favorita"
+            },
+            progreso,
+        )
+// Sonrisa 0,8 s → favorito. Cuando ya es favorita, la cámara se cierra.
+        if (!control.favorito) FuenteCara { cara ->
+            val ahora = reloj.elapsedNow().inWholeMilliseconds
+            if (cara.sonrisa > 0.8f) {
+                val inicio = desde ?: ahora.also { desde = it }
+                progreso = ((ahora - inicio) / 800f).coerceAtMost(1f)
+                if (progreso >= 1f) {
+                    control.recibir(Accion.FAVORITO, Origen.CARA)
+                    desde = null; progreso = 0f
+                }
+            } else {
+                desde = null; progreso = 0f
+            }
+        }
         Boton(
             if (control.favorito) "Guardada como favorita" else "Guardar como favorito",
             Modifier.fillMaxWidth(), principal = !control.favorito,

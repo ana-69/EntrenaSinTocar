@@ -8,12 +8,12 @@ import androidx.compose.runtime.setValue
 import kotlin.time.TimeSource
 
 /** De dónde llega cada orden. */
-enum class Origen(val texto: String) { VOZ("Voz"), POSTURA("Postura"), TOQUE("Toque"), GESTO("Gesto"), CARA("Cara") }
+enum class Origen(val texto: String) { VOZ("Voz"), POSTURA("Postura"), TOQUE("Toque"), GESTO("Gesto"), CARA("Cara"),  }
 
 /** Las acciones del mapa de órdenes, con su palabra. */
 enum class Accion(val palabra: String) {
     EMPEZAR("empezar"), PAUSA("pausa"), SIGUIENTE("siguiente"),
-    TERMINAR("terminar"), AYUDA("ayuda"), FAVORITO("favorito"),
+    TERMINAR("terminar"), AYUDA("ayuda"), FAVORITO("favorito"), COLOCAR("colocar"), QUITAR("quitar"),
 }
 
 /** En qué momento está el entrenamiento. */
@@ -38,6 +38,8 @@ fun interpretar(frase: String): Accion? {
         "terminar" in palabras -> Accion.TERMINAR
         "ayuda" in palabras -> Accion.AYUDA
         "favorito" in palabras -> Accion.FAVORITO
+        "colocar" in palabras -> Accion.COLOCAR
+        "quitar" in palabras -> Accion.QUITAR
         else -> null
     }
 }
@@ -63,6 +65,10 @@ class ControlEntrenamiento(val rutina: Rutina) {
     var mostrarAyuda by mutableStateOf(false)
         private set
     var favorito by mutableStateOf(false)
+        private set
+    var colocarRA by mutableIntStateOf(0)
+        private set
+    var quitarRA by mutableIntStateOf(0)
         private set
 
     /** Repeticiones hechas de cada ejercicio de la rutina. */
@@ -92,6 +98,8 @@ class ControlEntrenamiento(val rutina: Rutina) {
             Accion.TERMINAR -> fase = Fase.TERMINADO
             Accion.AYUDA -> mostrarAyuda = !mostrarAyuda
             Accion.FAVORITO -> favorito = true
+            Accion.COLOCAR -> colocarRA++
+            Accion.QUITAR -> quitarRA++
         }
         return true
     }

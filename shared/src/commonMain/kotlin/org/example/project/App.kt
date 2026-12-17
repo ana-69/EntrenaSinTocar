@@ -6,7 +6,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 
-enum class Pantalla { BIENVENIDA ,INICIO, ENTRENAMIENTO, RESUMEN }
+enum class Pantalla { BIENVENIDA ,INICIO, ENTRENAMIENTO, RESUMEN, ZONA_RA }
 
 @Composable
 fun App() {
@@ -25,9 +25,11 @@ fun App() {
                     rutina,
                     alElegir = { rutina = it },
                     alEmpezar = { control = ControlEntrenamiento(rutina); pantalla = Pantalla.ENTRENAMIENTO },
+                    alZonaRA = { pantalla = Pantalla.ZONA_RA },
                 )
                 Pantalla.ENTRENAMIENTO -> PantallaEntrenamiento(control, alTerminar = { pantalla = Pantalla.RESUMEN })
                 Pantalla.RESUMEN -> PantallaResumen(control, alVolver = { pantalla = Pantalla.INICIO })
+                Pantalla.ZONA_RA -> PantallaZonaRA(control, alVolver = { pantalla = Pantalla.INICIO })
             }
         }
     }

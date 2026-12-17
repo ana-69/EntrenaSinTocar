@@ -22,6 +22,7 @@ mlkitFace = "16.1.7"
 mediapipe = "0.10.26"
 opencv = "4.9.0-0"
 vosk = "0.3.45"
+sceneview = "4.33.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -53,6 +54,7 @@ mlkit-face = { module = "com.google.mlkit:face-detection", version.ref = "mlkitF
 mediapipe-tasks-vision = { module = "com.google.mediapipe:tasks-vision", version.ref = "mediapipe" }
 opencv = { module = "org.openpnp:opencv", version.ref = "opencv" }
 vosk = { module = "com.alphacephei:vosk", version.ref = "vosk" }
+sceneview-ar = { module = "io.github.sceneview:arsceneview", version.ref = "sceneview" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun PantallaInicio(rutina: Rutina, alElegir: (Rutina) -> Unit, alEmpezar: () -> Unit) {
+fun PantallaInicio(rutina: Rutina, alElegir: (Rutina) -> Unit, alEmpezar: () -> Unit, alZonaRA: () -> Unit) {
     val camara = rememberPermiso(Recurso.CAMARA)
     val micro = rememberPermiso(Recurso.MICROFONO)
 
@@ -42,6 +42,8 @@ fun PantallaInicio(rutina: Rutina, alElegir: (Rutina) -> Unit, alEmpezar: () -> 
             }
         }
         Text(rutina.ejercicios.joinToString(" · ") { "${it.nombre} ${it.objetivo}" }, fontSize = 16.sp)
+
+        Boton("Zona RA: colocar la esterilla", Modifier.fillMaxWidth(), principal = false) { alZonaRA() }
 
         Boton("Empezar", Modifier.fillMaxWidth()) { alEmpezar() }
     }
