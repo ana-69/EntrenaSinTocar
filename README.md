@@ -5,8 +5,9 @@ App de entrenamiento en casa que se usa **sin tocar el dispositivo**: cuenta sen
 Práctica de Diseño de Interfaces · RA2 (CE a, b, c, d, e, f) · 2º DAM
 
 - **Autora:** Ana Alegría Riera Trillo (trabajo individual, acordado con el profesor)
-- **Diseño en Figma:** https://www.figma.com/design/eNuAEfuDKtygyrZkbyCOxa/Entrena-sin-tocar?node-id=0-1&t=5qEM0jOGpBbifqmC-1
-- **Vídeo de demostración:** incluido en el ZIP de la entrega
+- **Diseño en Figma:** https://www.figma.com/design/eNuAEfuDKtygyrZkbyCOxa/Entrena-sin-tocar?node-id=0-1&m=dev&t=BQscbyEDWHk2UcAQ-1
+- **Vídeo de demostración:** [incluido en el ZIP de la entrega](https://drive.google.com/file/d/1559qg0_IkalN_ryGtzJnuhUSAChDS25l/view?usp=sharing)
+- **Enlace de Git Hub:** https://github.com/ana-69/EntrenaSinTocar
 - **Informe de herramientas:** incluido en el ZIP de la entrega (PDF)
 
 ---
@@ -157,3 +158,5 @@ Para comprobar qué pasa al tocar, `RA.android.kt` escribe en el Logcat (etiquet
 ## Qué ha hecho cada miembro
 
 Trabajo **individual** (modalidad semipresencial, acordado con el profesor): Ana Alegría Riera Trillo ha hecho el diseño en Figma, la integración en KMP, las pruebas en móvil y ordenador, el informe y el vídeo.
+
+En el último momento, y como consecuencia de la convalecencia de Ana Alegría, su hijo, Tomeu Joan Jaume Riera, ha participado en el video de presentación.

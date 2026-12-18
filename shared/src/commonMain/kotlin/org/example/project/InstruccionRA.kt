@@ -20,11 +20,11 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 /** Variantes del componente «Instrucción de RA» de Figma: una por fase de la experiencia. */
-enum class FaseRA(val icono: String, val fondo: Color) {
-    BUSCANDO("📱", Color(0xFFFFB300)),   // aún no hay suelo: hay que mover el dispositivo
-    LISTO("👆", Color(0xFFFF7A3D)),      // hay suelo: ya se puede colocar
-    COLOCADO("✅", Color(0xFF26A69A)),   // el objeto está en su sitio
-    PROBLEMA("⚠", Color(0xFFE53935)),   // poca luz, movimiento brusco…
+enum class FaseRA(val icono: String, val fondo: Color, val tinta: Color) {
+    BUSCANDO("📱", AmbarClaro, NaranjaOscuro),          // aún no hay suelo
+    LISTO("👆", VerdeClaro, VerdeOscuro),               // ya se puede colocar
+    COLOCADO("✅", VerdeOscuro, Color.White),           // esterilla puesta
+    PROBLEMA("⚠", Color(0xFFE53935), Color.White),    // poca luz… (rojo de aviso)
 }
 
 /** En qué fase está la experiencia de RA. El aviso de un problema tiene prioridad sobre todo lo demás. */
@@ -47,7 +47,7 @@ fun InstruccionRA(fase: FaseRA, texto: String) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(fase.icono, fontSize = 28.sp)
-        Text(texto, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Text(texto, color = fase.tinta, fontSize = 18.sp, fontWeight = FontWeight.Bold)
     }
 }
 

@@ -18,9 +18,9 @@ import androidx.compose.ui.unit.sp
 
 /** Variantes del componente «Acción mantenida» de Figma. */
 enum class EstadoAccion(val color: Color) {
-    INACTIVA(Color(0xFF9E9E9E)),      // no se detecta nada
-    MANTENIENDO(Color(0xFFFF7A3D)),   // se detecta: la barra se llena
-    HECHA(Color(0xFF26A69A)),         // acción ejecutada
+    INACTIVA(GrisOscuro),       // no se detecta nada
+    MANTENIENDO(NaranjaOscuro), // se detecta: la barra se llena
+    HECHA(VerdeOscuro),         // acción ejecutada
 }
 
 /**
